@@ -2404,7 +2404,7 @@ highlight_list
 
 [params.mermaid]
 wrapper = true
-cdn = "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs"
+cdn = "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"
 zenuml = ""
 themes = ["default","dark"]
 security_level = "loose"
@@ -2418,7 +2418,7 @@ wrapper
 : `bool` Whether to enable the Mermaid wrapper. When enabled, Mermaid diagrams are wrapped with diagram tabs and actions (pan/zoom, reset view, download as SVG). Default is `true`.
 
 cdn
-: `string` Mermaid ESM module CDN source. Default is `"https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs"`.
+: `string` Mermaid ESM module CDN source. Default is `"https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"`.
 
 zenuml
 : `string` ZenUML ESM module CDN source. You can set it to a CDN source to enable ZenUML support. Example: `https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs`. Default is `""`.

@@ -2424,7 +2424,7 @@ highlight_list
 
 [params.mermaid]
 wrapper = true
-cdn = "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs"
+cdn = "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"
 zenuml = ""
 themes = ["default","dark"]
 security_level = "loose"
@@ -2438,7 +2438,7 @@ wrapper
 : `bool` 是否启用 Mermaid 包装器。启用后，Mermaid 图表将被图表标签页和操作（平移/缩放、重置视图、下载为 SVG）包装。默认：`true`。
 
 cdn
-: `string` Mermaid ESM 模块 CDN 源。默认：`"https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs"`。
+: `string` Mermaid ESM 模块 CDN 源。默认：`"https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"`。
 
 zenuml
 : `string` ZenUML ESM 模块 CDN 源。设置为 CDN 源以启用 ZenUML 支持。示例：`https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs`。默认：`""`。
