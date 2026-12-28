@@ -45,7 +45,7 @@ resources:
 
 [params.mermaid]
 wrapper = true
-cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
+cdn = "https://fastly.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
 themes = [
   "classic",
   "classic-dark"
@@ -93,11 +93,13 @@ CDN
 [params]
 
 [params.mermaid]
-cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
+cdn = "https://fastly.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
 ```
 
 > [!NOTE]
 > 请使用兼容 Mermaid v13 的构建。默认的 `mermaid-max` 构建是手绘图表、HTML 标签、点击回调和额外布局引擎所必需的。
+>
+> 默认使用 `fastly.jsdelivr.net` 镜像，以避免主域名 `cdn.jsdelivr.net` 可能的可用性问题；如有需要可将 `cdn` 改为其他兼容 Mermaid v13 的 CDN 镜像。
 
 hand_drawn
 : Mermaid v13 通过插件提供手绘风格，FixIt 默认启用。如需关闭：

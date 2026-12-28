@@ -2424,7 +2424,7 @@ highlight_list
 
 [params.mermaid]
 wrapper = true
-cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
+cdn = "https://fastly.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
 themes = ["classic","classic-dark"]
 security_level = "loose"
 hand_drawn = true
@@ -2437,7 +2437,7 @@ wrapper
 : `bool` 是否启用 Mermaid 包装器。启用后，Mermaid 图表将被图表标签页和操作（平移/缩放、重置视图、下载为 SVG）包装。默认：`true`。
 
 cdn
-: `string` Mermaid ESM 模块 CDN 源。默认使用 mermaid-max，内置插件与布局引擎。默认：`"https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"`。
+: `string` Mermaid ESM 模块 CDN 源。默认使用 mermaid-max，内置插件与布局引擎。默认：`"https://fastly.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"`。
 
 themes
 : `string array` 亮色与暗色主题名称。详见 [Available Themes](https://mermaid.js.org/config/theming.html#available-themes)。可选值包括：["classic", "classic-dark", "default", "dark", "neutral", "forest", "base", "neo", "neo-dark"]。默认：`["classic","classic-dark"]`。

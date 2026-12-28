@@ -2404,7 +2404,7 @@ highlight_list
 
 [params.mermaid]
 wrapper = true
-cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
+cdn = "https://fastly.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
 themes = ["classic","classic-dark"]
 security_level = "loose"
 hand_drawn = true
@@ -2417,7 +2417,7 @@ wrapper
 : `bool` Whether to enable the Mermaid wrapper. When enabled, Mermaid diagrams are wrapped with diagram tabs and actions (pan/zoom, reset view, download as SVG). Default is `true`.
 
 cdn
-: `string` Mermaid ESM module CDN source. The default uses mermaid-max, which includes built-in plugins and layout engines. Default is `"https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"`.
+: `string` Mermaid ESM module CDN source. The default uses mermaid-max, which includes built-in plugins and layout engines. Default is `"https://fastly.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"`.
 
 themes
 : `string array` Light and dark theme names. See: [Available Themes](https://mermaid.js.org/config/theming.html#available-themes). Available values include: ["classic", "classic-dark", "default", "dark", "neutral", "forest", "base", "neo", "neo-dark"]. Default is `["classic","classic-dark"]`.

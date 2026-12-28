@@ -45,7 +45,7 @@ You can configure Mermaid globally in your `hugo.toml` file.
 
 [params.mermaid]
 wrapper = true
-cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
+cdn = "https://fastly.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
 themes = [
   "classic",
   "classic-dark"
@@ -93,11 +93,13 @@ CDN
 [params]
 
 [params.mermaid]
-cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
+cdn = "https://fastly.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
 ```
 
 > [!NOTE]
 > Use a v13-compatible build. The default `mermaid-max` build is required for hand-drawn diagrams, HTML labels, click callbacks and extra layout engines.
+>
+> `fastly.jsdelivr.net` is used by default to avoid availability issues with the primary `cdn.jsdelivr.net` edge. You can point `cdn` to another v13-compatible CDN mirror if needed.
 
 hand_drawn
 : Mermaid v13 provides the hand-drawn look through a plugin, enabled by default in FixIt. To disable it:
