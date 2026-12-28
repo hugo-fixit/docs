@@ -2424,42 +2424,38 @@ highlight_list
 
 [params.mermaid]
 wrapper = true
-cdn = "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"
-zenuml = ""
-themes = ["default","dark"]
+cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
+themes = ["classic","classic-dark"]
 security_level = "loose"
-look = "handDrawn"
+hand_drawn = true
+html_labels = false
 font_family = ""
-layout_loaders = []
-layout = "dagre"
+layout = ""
 ```
 
 wrapper
 : `bool` 是否启用 Mermaid 包装器。启用后，Mermaid 图表将被图表标签页和操作（平移/缩放、重置视图、下载为 SVG）包装。默认：`true`。
 
 cdn
-: `string` Mermaid ESM 模块 CDN 源。默认：`"https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"`。
-
-zenuml
-: `string` ZenUML ESM 模块 CDN 源。设置为 CDN 源以启用 ZenUML 支持。示例：`https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs`。默认：`""`。
+: `string` Mermaid ESM 模块 CDN 源。默认使用 mermaid-max，内置插件与布局引擎。默认：`"https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"`。
 
 themes
-: `string array` 可选值详见 [Available Themes](https://mermaid.js.org/config/theming.html#available-themes)。默认：`["default","dark"]`。
+: `string array` 亮色与暗色主题名称。详见 [Available Themes](https://mermaid.js.org/config/theming.html#available-themes)。可选值包括：["classic", "classic-dark", "default", "dark", "neutral", "forest", "base", "neo", "neo-dark"]。默认：`["classic","classic-dark"]`。
 
 security_level
-: `string` Mermaid 图表的安全级别。可选值：["strict", "loose", "antiscript", "sandbox"]。默认：`"loose"`。
+: `string` Mermaid 图表的安全级别。可选值：["strict", "loose", "stricter"]。默认：`"loose"`。
 
-look
-: `string` Mermaid 图表的外观样式。可选值：["classic", "handDrawn"]。默认：`"handDrawn"`。
+hand_drawn
+: `bool` 是否启用手绘风格。需要 Mermaid 构建或插件提供手绘支持（使用 mermaid-max 时默认可用）。默认：`true`。
+
+html_labels
+: `bool` 是否将标签渲染为 HTML。默认禁用；Mermaid v13 默认将标签渲染为 SVG 文本。需要 Mermaid 构建或插件提供 HTML 标签支持（使用 mermaid-max 时可用）。默认：`false`。
 
 font_family
 : `string` 指定渲染图表中使用的字体。默认：`""`。
 
-layout_loaders
-: `string array` 来自 ESM 模块 CDN 源的布局加载器（如 ELK 布局引擎）。示例：["https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk/dist/mermaid-layout-elk.esm.min.mjs"]。这将启用额外的布局选项：["elk", "elk.layered", "elk.stress", "elk.force", "elk.mrtree"]。默认：`[]`。
-
 layout
-: `string` 渲染图表的默认布局算法。可选值：["dagre", "elk", "elk.layered", "elk.stress", "elk.force", "elk.mrtree"]。注意：ELK 布局需要先配置 `layout_loaders`。默认：`"dagre"`。
+: `string` 渲染图表的默认布局算法。留空以使用各图表类型的默认布局。可选值：["layered", "dagre", "elk", "elk.layered", "elk.stress", "elk.force", "elk.mrtree", "elk.sporeOverlap", "elk.box", "elk.rectpacking", "elk.radial", "grid", "tidy-tree"]。默认：`""`。
 
 ### toc
 

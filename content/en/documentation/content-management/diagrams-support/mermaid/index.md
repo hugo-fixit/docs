@@ -45,19 +45,17 @@ You can configure Mermaid globally in your `hugo.toml` file.
 
 [params.mermaid]
 wrapper = true
-cdn = ""
-zenuml = ""
+cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
 themes = [
-  "default",
-  "dark"
+  "classic",
+  "classic-dark"
 ]
-# optional values: ["strict", "loose", "antiscript", "sandbox"]
-securityLevel = "loose"
-# optional values: ["classic", "handDrawn"]
-look = "handDrawn"
-fontFamily = ""
-layoutLoaders = []
-layout = "dagre"
+# optional values: ["strict", "loose", "stricter"]
+security_level = "loose"
+hand_drawn = true
+html_labels = false
+font_family = ""
+layout = ""
 ```
 
 wrapper
@@ -89,73 +87,86 @@ graph TD
 ````
 
 CDN
-: You can use `params.mermaid` in your configuration file to specify the version of Mermaid and ZenUML you want to use. For example:
+: FixIt loads Mermaid v13 from the official `mermaid-max` CDN build by default. It includes all first-party diagram types, plugins (hand-drawn, HTML labels, interactions, icons, math) and layout engines (ELK, grid, tidy-tree) with lazy loading. You can use another v13-compatible CDN build:
 
 ```toml
 [params]
 
 [params.mermaid]
-cdn = "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"
-zenuml = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-zenuml@0.2/dist/mermaid-zenuml.esm.min.mjs"
-```
-
-> [!WARNING]
-> The ZenUML function can only be used if ZenUML CDN is set.
-
-look
-: Mermaid diagrams in the FixIt theme are set to hand-drawn style by default. If you prefer the classic style, you can change it in your configuration file:
-
-```toml
-[params]
-
-[params.mermaid]
-look = "classic"
-```
-
-layoutLoaders
-: Layout loaders allow you to load additional layout engines from ESM module CDN sources. This is particularly useful for enabling advanced layout algorithms like ELK (Eclipse Layout Kernel). You can specify an array of CDN URLs for layout modules:
-
-```toml
-[params]
-
-[params.mermaid]
-layoutLoaders = [ "https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk/dist/mermaid-layout-elk.esm.min.mjs" ]
+cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
 ```
 
 > [!NOTE]
-> When `layoutLoaders` is configured with the ELK layout engine, additional layout options become available: `"elk"`, `"elk.layered"`, `"elk.stress"`, `"elk.force"`, and `"elk.mrtree"`.
+> Use a v13-compatible build. The default `mermaid-max` build is required for hand-drawn diagrams, HTML labels, click callbacks and extra layout engines.
 
-layout
-: The default layout algorithm for rendering diagrams. The default value is `"dagre"`, which works well for most diagram types. When you have configured `layoutLoaders` with additional layout engines, you can choose from extended layout options:
+hand_drawn
+: Mermaid v13 provides the hand-drawn look through a plugin, enabled by default in FixIt. To disable it:
 
 ```toml
 [params]
 
 [params.mermaid]
-layout = "elk.layered" # Requires ELK layout loader to be configured
+hand_drawn = false
 ```
 
-Available layout algorithms:
+> [!NOTE]
+> `look` was removed in Mermaid v13. Use `hand_drawn` for the hand-drawn look and theme names such as `classic`, `neo` or `neo-dark` for geometry. Hand-drawn output uses a fixed seed and is not available for every diagram type.
 
-- `"dagre"` (default) - The standard Dagre layout algorithm
-- `"elk"` - Basic ELK layout, equivalent to `"elk.layered"` (requires ELK layout loader)
-- `"elk.layered"` - ELK layered layout algorithm (requires ELK layout loader)
-- `"elk.stress"` - ELK stress layout algorithm (requires ELK layout loader)
-- `"elk.force"` - ELK force-directed layout algorithm (requires ELK layout loader)
-- `"elk.mrtree"` - ELK multi-root tree layout algorithm (requires ELK layout loader)
+html_labels
+: Mermaid v13 renders labels as SVG text by default and supports basic inline HTML such as `<br>`, `<b>`, `<i>` and `<a>`. To enable full HTML labels with the bundled plugin:
 
-> [!WARNING]
-> ELK layout algorithms require `layoutLoaders` to be configured first. Using ELK layouts without the corresponding layout loader will fall back to the default Dagre layout.
+```toml
+[params]
+
+[params.mermaid]
+html_labels = true
+```
+
+> [!NOTE]
+> Icons such as `fa:fa-book` in labels are no longer drawn by Font Awesome CSS in Mermaid v13. They require registering an Iconify icon pack with Mermaid's icons API.
+
+security_level
+: The security level for Mermaid diagrams. Available values are `"strict"`, `"loose"` and `"stricter"`. `"antiscript"` and `"sandbox"` were removed in Mermaid v13 and fall back to `"strict"`. Default is `"loose"`.
+
+layout
+: The default layout algorithm for rendering diagrams. Leave empty to use each diagram type's default layout.
+
+```toml
+[params]
+
+[params.mermaid]
+layout = "elk.layered"
+```
+
+Available layout algorithms with `mermaid-max`:
+
+- `""` (default) - Use the diagram type's default layout
+- `"layered"` - Built-in layered layout
+- `"dagre"` - Alias of `"layered"`
+- `"elk"`, `"elk.layered"`, `"elk.stress"`, `"elk.force"`, `"elk.mrtree"`, `"elk.sporeOverlap"`, `"elk.box"`, `"elk.rectpacking"`, `"elk.radial"` - ELK layouts
+- `"grid"` - Grid layout
+- `"tidy-tree"` - Tidy tree layout
+
+layout_loaders
+: Removed in Mermaid v13. `mermaid-max` already includes the built-in ELK, grid and tidy-tree layout engines.
+
+zenuml
+: Removed. ZenUML is built into Mermaid v13 and works without extra configuration.
+
+look
+: Removed in Mermaid v13. Use `hand_drawn` instead; theme names control geometry.
 
 ### Themes
 
-Available themes are as follows:
+Available themes in Mermaid v13 include:
 
-1. [**default**][theme-default] - This is the default theme for all diagrams.
-2. [**neutral**][theme-neutral] - This theme is great for black and white documents that will be printed.
-3. [**dark**][theme-dark] - This theme goes well with dark-colored elements or dark-mode.
-4. [**forest**][theme-forest] - This theme contains shades of green.
-5. [**base**][theme-base] - This is the only theme that can be modified. Use this theme as the base for customizations.
+- **classic** / **classic-dark** - Classic light and dark themes used by FixIt defaults.
+- **default** / **dark** - New Mermaid v13 default light and dark themes.
+- **neutral** - Great for black and white documents that will be printed.
+- **forest** - Contains shades of green.
+- **base** - The theme designed for customizations.
+- **neo** / **neo-dark** - Neo light and dark themes.
+- **redux**, **redux-dark**, **redux-color**, **redux-dark-color** - Redux family themes.
 
 Head to the [Theme Configuration | Mermaid][mermaid-theming] page to learn more about dynamic and integrated theme configuration.
 
@@ -167,8 +178,8 @@ Site-wide Themes
 
 [params.mermaid]
 themes = [
-  "default",
-  "dark"
+  "classic",
+  "classic-dark"
 ]
 ```
 
@@ -727,6 +738,9 @@ The rendered output looks like this:
 > [!WARNING]
 > [Mindmap][mermaid-mindmap]: This is an experimental diagram for now. The syntax and properties can change in future releases. The syntax is stable except for the icon integration which is the experimental part.
 
+> [!NOTE]
+> Mermaid v13 no longer draws icons through Font Awesome CSS. Icons such as `::icon(fa fa-book)` require registering an Iconify icon pack with Mermaid's icons API.
+
 Example **mindmap** `mermaid` input:
 
 ````markdown
@@ -811,7 +825,7 @@ timeline
 Mermaid can render sequence diagrams with [ZenUML][zemuml]. Note that ZenUML uses a different syntax than the original Sequence Diagram in mermaid.
 
 > [!NOTE]
-> [Mermaid ZenUML][mermaid-zenuml] is disabled by default. You can enable it by setting `params.mermaid.zenuml` in your configuration file.
+> [Mermaid ZenUML][mermaid-zenuml] is built into Mermaid v13 and works without extra configuration. The `params.mermaid.zenuml` option was removed.
 
 Example **ZenUML** `mermaid` input:
 
@@ -1299,11 +1313,6 @@ treemap-beta
 <!-- link reference definition -->
 <!-- markdownlint-disable-file reference-links-images -->
 [mermaid]: https://mermaid.js.org/
-[theme-default]: https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/themes/theme-default.js
-[theme-neutral]: https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/themes/theme-neutral.js
-[theme-dark]: https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/themes/theme-dark.js
-[theme-forest]: https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/themes/theme-forest.js
-[theme-base]: https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/themes/theme-base.js
 [mermaid-theming]: https://mermaid.js.org/config/theming.html
 [mermaid-flowchart]: https://mermaid.js.org/syntax/flowchart.html
 [mermaid-sequenceDiagram]: https://mermaid.js.org/syntax/sequenceDiagram.html

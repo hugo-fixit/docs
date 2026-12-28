@@ -2404,42 +2404,38 @@ highlight_list
 
 [params.mermaid]
 wrapper = true
-cdn = "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"
-zenuml = ""
-themes = ["default","dark"]
+cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
+themes = ["classic","classic-dark"]
 security_level = "loose"
-look = "handDrawn"
+hand_drawn = true
+html_labels = false
 font_family = ""
-layout_loaders = []
-layout = "dagre"
+layout = ""
 ```
 
 wrapper
 : `bool` Whether to enable the Mermaid wrapper. When enabled, Mermaid diagrams are wrapped with diagram tabs and actions (pan/zoom, reset view, download as SVG). Default is `true`.
 
 cdn
-: `string` Mermaid ESM module CDN source. Default is `"https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"`.
-
-zenuml
-: `string` ZenUML ESM module CDN source. You can set it to a CDN source to enable ZenUML support. Example: `https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-zenuml/dist/mermaid-zenuml.esm.min.mjs`. Default is `""`.
+: `string` Mermaid ESM module CDN source. The default uses mermaid-max, which includes built-in plugins and layout engines. Default is `"https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"`.
 
 themes
-: `string array` For values, See: [Available Themes](https://mermaid.js.org/config/theming.html#available-themes). Default is `["default","dark"]`.
+: `string array` Light and dark theme names. See: [Available Themes](https://mermaid.js.org/config/theming.html#available-themes). Available values include: ["classic", "classic-dark", "default", "dark", "neutral", "forest", "base", "neo", "neo-dark"]. Default is `["classic","classic-dark"]`.
 
 security_level
-: `string` The security level for Mermaid diagrams. Available values: ["strict", "loose", "antiscript", "sandbox"]. Default is `"loose"`.
+: `string` The security level for Mermaid diagrams. Available values: ["strict", "loose", "stricter"]. Default is `"loose"`.
 
-look
-: `string` The appearance style for Mermaid diagrams. Available values: ["classic", "handDrawn"]. Default is `"handDrawn"`.
+hand_drawn
+: `bool` Whether to enable the hand-drawn look. Requires a Mermaid build or plugin that provides hand-drawn support (enabled by default with mermaid-max). Default is `true`.
+
+html_labels
+: `bool` Whether to render labels as HTML. Disabled by default; Mermaid v13 renders labels as SVG text. Requires a Mermaid build or plugin that provides HTML label support (enabled with mermaid-max). Default is `false`.
 
 font_family
 : `string` Specifies the font to be used in the rendered diagrams. Default is `""`.
 
-layout_loaders
-: `string array` Layout loaders from ESM module CDN sources (e.g., ELK layout engine). Example: ["https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk/dist/mermaid-layout-elk.esm.min.mjs"]. This will enable additional layout options: ["elk", "elk.layered", "elk.stress", "elk.force", "elk.mrtree"]. Default is `[]`.
-
 layout
-: `string` Default layout algorithm for rendering diagrams. Available values: ["dagre", "elk", "elk.layered", "elk.stress", "elk.force", "elk.mrtree"]. Note: ELK layouts require `layout_loaders` to be configured first. Default is `"dagre"`.
+: `string` Default layout algorithm for rendering diagrams. Leave empty to use each diagram type's default layout. Available values: ["layered", "dagre", "elk", "elk.layered", "elk.stress", "elk.force", "elk.mrtree", "elk.sporeOverlap", "elk.box", "elk.rectpacking", "elk.radial", "grid", "tidy-tree"]. Default is `""`.
 
 ### toc
 

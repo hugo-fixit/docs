@@ -861,13 +861,14 @@ Generate per-page runtime config as window.config JS content.
 
 ### gen/mermaid-bootstrap.html
 
-Mermaid bootstrap script generator. Returns inline module JS source used by store/script.html. Config is read from window.config.mermaid at runtime.
+Mermaid bootstrap script generator. Returns module JS source used by store/script.html. Config is read from window.config.mermaid at runtime.
 
 **Parameters:**
 
 | Name | Type | Description |
 |------|------|-------------|
-| `.MermaidModuleURL` | `String` | Mermaid module URL |
+| `.MermaidCDNURL` | `String` | Mermaid CDN module URL |
+| `.MermaidModuleURL` | `String` | FixIt Mermaid runtime module URL |
 
 ## home/
 

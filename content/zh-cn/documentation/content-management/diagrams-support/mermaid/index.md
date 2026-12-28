@@ -45,19 +45,17 @@ resources:
 
 [params.mermaid]
 wrapper = true
-cdn = ""
-zenuml = ""
+cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
 themes = [
-  "default",
-  "dark"
+  "classic",
+  "classic-dark"
 ]
-# optional values: ["strict", "loose", "antiscript", "sandbox"]
-securityLevel = "loose"
-# optional values: ["classic", "handDrawn"]
-look = "handDrawn"
-fontFamily = ""
-layoutLoaders = []
-layout = "dagre"
+# optional values: ["strict", "loose", "stricter"]
+security_level = "loose"
+hand_drawn = true
+html_labels = false
+font_family = ""
+layout = ""
 ```
 
 wrapper
@@ -89,73 +87,86 @@ graph TD
 ````
 
 CDN
-: 你可使用 `params.mermaid` 在配置文件中指定你想使用的 Mermaid 和 ZenUML 版本。例如：
+: FixIt 默认从官方 `mermaid-max` CDN 构建加载 Mermaid v13。它内置所有第一方图表类型、插件（手绘、HTML 标签、交互、图标、数学公式）和布局引擎（ELK、grid、tidy-tree），并按需懒加载。你也可以使用其他兼容 Mermaid v13 的 CDN 构建：
 
 ```toml
 [params]
 
 [params.mermaid]
-cdn = "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"
-zenuml = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-zenuml@0.2/dist/mermaid-zenuml.esm.min.mjs"
-```
-
-> [!WARNING]
-> 只有设置了 ZenUML CDN，才能使用 ZenUML 功能。
-
-look
-: Mermaid 图表在 FixIt 主题中默认是手绘样式，如果你更喜欢经典样式，可以在配置文件中修改：
-
-```toml
-[params]
-
-[params.mermaid]
-look = "classic"
-```
-
-layoutLoaders
-: 布局加载器允许你从 ESM 模块 CDN 源加载额外的布局引擎。这对于启用高级布局算法（如 ELK（Eclipse Layout Kernel））特别有用。你可以指定布局模块的 CDN URL 数组：
-
-```toml
-[params]
-
-[params.mermaid]
-layoutLoaders = [ "https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk/dist/mermaid-layout-elk.esm.min.mjs" ]
+cdn = "https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-max@13/dist/mermaid-max.esm.min.mjs"
 ```
 
 > [!NOTE]
-> 当 `layoutLoaders` 配置了 ELK 布局引擎时，将可以使用额外的布局选项：`"elk"`、`"elk.layered"`、`"elk.stress"`、`"elk.force"` 和 `"elk.mrtree"`。
+> 请使用兼容 Mermaid v13 的构建。默认的 `mermaid-max` 构建是手绘图表、HTML 标签、点击回调和额外布局引擎所必需的。
 
-layout
-: 用于渲染图表的默认布局算法。默认值为 `"dagre"`，适用于大多数图表类型。当你配置了带有额外布局引擎的 `layoutLoaders` 时，可以从扩展的布局选项中进行选择：
+hand_drawn
+: Mermaid v13 通过插件提供手绘风格，FixIt 默认启用。如需关闭：
 
 ```toml
 [params]
 
 [params.mermaid]
-layout = "elk.layered" # 需要先配置 ELK 布局加载器
+hand_drawn = false
 ```
 
-可用的布局算法：
+> [!NOTE]
+> Mermaid v13 已移除 `look`。请使用 `hand_drawn` 控制手绘风格，并通过 `classic`、`neo` 或 `neo-dark` 等主题控制几何样式。手绘输出使用固定种子，且并非所有图表类型都支持手绘。
 
-- `"dagre"`（默认）- 标准 Dagre 布局算法
-- `"elk"` - 基本 ELK 布局，等价于 `"elk.layered"`（需要 ELK 布局加载器）
-- `"elk.layered"` - ELK 分层布局算法（需要 ELK 布局加载器）
-- `"elk.stress"` - ELK 压力布局算法（需要 ELK 布局加载器）
-- `"elk.force"` - ELK 力导向布局算法（需要 ELK 布局加载器）
-- `"elk.mrtree"` - ELK 多根树布局算法（需要 ELK 布局加载器）
+html_labels
+: Mermaid v13 默认将标签渲染为 SVG 文本，原生支持 `<br>`、`<b>`、`<i>` 和 `<a>` 等基础内联 HTML。如需启用完整 HTML 标签：
 
-> [!WARNING]
-> ELK 布局算法需要先配置 `layoutLoaders`。在没有相应布局加载器的情况下使用 ELK 布局将回退到默认的 Dagre 布局。
+```toml
+[params]
+
+[params.mermaid]
+html_labels = true
+```
+
+> [!NOTE]
+> Mermaid v13 不再通过 Font Awesome CSS 绘制标签中的 `fa:fa-book` 等图标，需要向 Mermaid 图标 API 注册 Iconify 图标包。
+
+security_level
+: Mermaid 图表的安全级别。可选值：`"strict"`、`"loose"` 和 `"stricter"`。Mermaid v13 已移除 `"antiscript"` 和 `"sandbox"`，将回退到 `"strict"`。默认：`"loose"`。
+
+layout
+: 用于渲染图表的默认布局算法。留空以使用各图表类型的默认布局。
+
+```toml
+[params]
+
+[params.mermaid]
+layout = "elk.layered"
+```
+
+`mermaid-max` 支持的布局算法：
+
+- `""`（默认）- 使用各图表类型的默认布局
+- `"layered"` - 内置分层布局
+- `"dagre"` - `"layered"` 的别名
+- `"elk"`、`"elk.layered"`、`"elk.stress"`、`"elk.force"`、`"elk.mrtree"`、`"elk.sporeOverlap"`、`"elk.box"`、`"elk.rectpacking"`、`"elk.radial"` - ELK 布局
+- `"grid"` - 网格布局
+- `"tidy-tree"` - 紧凑树布局
+
+layout_loaders
+: Mermaid v13 已移除。`mermaid-max` 已内置 ELK、grid 和 tidy-tree 布局引擎。
+
+zenuml
+: 已移除。ZenUML 已内置在 Mermaid v13 中，无需额外配置即可使用。
+
+look
+: Mermaid v13 已移除。请改用 `hand_drawn`，几何样式由主题名称控制。
 
 ### 主题 {#themes}
 
-以下是可用的主题：
+Mermaid v13 提供的主题包括：
 
-1. [**default**][theme-default] - 这是所有图表的默认主题。
-2. [**neutral**][theme-neutral] - 这个主题非常适合黑白打印的文档。
-3. [**dark**][theme-dark] - 这个主题适合与深色元素或暗模式搭配使用。
-4. [**forest**][theme-forest] - 这个主题包含各种绿色。
-5. [**base**][theme-base] - 这是唯一可以修改的主题。使用此主题作为自定义的基础。
+- **classic** / **classic-dark** - FixIt 默认使用的经典亮色与暗色主题。
+- **default** / **dark** - Mermaid v13 新的默认亮色与暗色主题。
+- **neutral** - 非常适合黑白打印的文档。
+- **forest** - 包含各种绿色。
+- **base** - 用于自定义的基础主题。
+- **neo** / **neo-dark** - Neo 亮色与暗色主题。
+- **redux**、**redux-dark**、**redux-color**、**redux-dark-color** - Redux 系列主题。
 
 请前往 [Theme Configuration | Mermaid][mermaid-theming] 页面，了解有关动态和集成主题配置的更多信息。
 
@@ -167,8 +178,8 @@ layout = "elk.layered" # 需要先配置 ELK 布局加载器
 
 [params.mermaid]
 themes = [
-  "default",
-  "dark"
+  "classic",
+  "classic-dark"
 ]
 ```
 
@@ -731,6 +742,9 @@ Mermaid 的 C4 图语法与 PlantUML 兼容。以下是示例：
 
 > [思维导图][mermaid-mindmap]：目前这是一个实验性的图表。语法和属性在将来的版本中可能会更改。语法是稳定的，除了图标集成是实验部分。
 
+> [!NOTE]
+> Mermaid v13 不再通过 Font Awesome CSS 绘制图标，`::icon(fa fa-book)` 等图标需要向 Mermaid 图标 API 注册 Iconify 图标包。
+
 一个 **思维导图** `mermaid` 示例：
 
 ````markdown
@@ -817,7 +831,7 @@ timeline
 Mermaid 可以使用 [ZenUML][zemuml] 渲染序列图。请注意，ZenUML 使用的语法与原始的 Mermaid 序列图不同。
 
 > [!NOTE]
-> [Mermaid ZenUML][mermaid-zenuml] 默认禁用，你可以通过在配置文件中设置 `params.mermaid.zenuml` 来启用它。
+> [Mermaid ZenUML][mermaid-zenuml] 已内置在 Mermaid v13 中，无需额外配置即可使用，`params.mermaid.zenuml` 参数已移除。
 
 一个 **ZenUML** `mermaid` 示例：
 
@@ -1311,11 +1325,6 @@ treemap-beta
 <!-- link reference definition -->
 <!-- markdownlint-disable-file reference-links-images -->
 [mermaid]: https://mermaid.js.org/
-[theme-default]: https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/themes/theme-default.js
-[theme-neutral]: https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/themes/theme-neutral.js
-[theme-dark]: https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/themes/theme-dark.js
-[theme-forest]: https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/themes/theme-forest.js
-[theme-base]: https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/src/themes/theme-base.js
 [mermaid-theming]: https://mermaid.js.org/config/theming.html
 [mermaid-flowchart]: https://mermaid.js.org/syntax/flowchart.html
 [mermaid-sequenceDiagram]: https://mermaid.js.org/syntax/sequenceDiagram.html

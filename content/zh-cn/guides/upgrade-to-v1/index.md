@@ -124,12 +124,15 @@ search_key = "xxx"
 | `[params.navigation]`           | `inSection`                                                 | **已移除**                                                       |
 | `[params.watermark]`            | `rowSpacing`, `colSpacing`, `fontSize`, `fontFamily`        | `row_spacing`, `col_spacing`, `font_size`, `font_family`         |
 | `[params.busuanzi]`             | `siteViews`, `pageViews`                                    | `site_views`, `page_views`                                       |
-| `[params.mermaid]`              | `securityLevel`, `fontFamily`, `layoutLoaders`              | `security_level`, `font_family`, `layout_loaders`                |
+| `[params.mermaid]`              | `securityLevel`, `fontFamily`                               | `security_level`, `font_family`                                  |
 | `[params.math.katex]`           | `copyTex`, `throwOnError`, `errorColor`                     | `copy_tex`, `throw_on_error`, `error_color`                      |
 | `[params.math.mathjax.options]` | `enableMenu`, `skipHtmlTags`, `ignoreHtmlClass`             | `enable_menu`, `skip_html_tags`, `ignore_html_class`             |
 
 > [!note]
 > `[params.navigation]` `inSection` 在 v1.0.0 中已移除；文章导航现在始终按 section 树顺序排列。
+
+> [!note]
+> 升级到 Mermaid v13 后，`[params.mermaid]` 的 `look`、`zenuml` 和 `layout_loaders` 已移除；请分别使用 `hand_drawn`、主题名称、内置 ZenUML 支持以及 `mermaid-max` 提供的布局引擎。
 
 ## 配置结构：`[params.page]` 已移除
 

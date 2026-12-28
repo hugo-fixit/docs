@@ -881,13 +881,14 @@ Ruby 注音。
 
 ### gen/mermaid-bootstrap.html
 
-Mermaid 引导脚本生成器。返回 store/script.html 使用的内联模块 JS 源码。配置在运行时从 window.config.mermaid 读取。
+Mermaid 引导脚本生成器。返回 store/script.html 使用的模块 JS 源码。配置在运行时从 window.config.mermaid 读取。
 
 **参数：**
 
 | 名称 | 类型 | 描述 |
 |------|------|------|
-| `.MermaidModuleURL` | `String` | Mermaid 模块 URL |
+| `.MermaidCDNURL` | `String` | Mermaid CDN 模块 URL |
+| `.MermaidModuleURL` | `String` | FixIt Mermaid 运行时模块 URL |
 
 ## home/
 
