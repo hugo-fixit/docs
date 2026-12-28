@@ -531,7 +531,7 @@ error_color = "#ff4949"
 # MathJax server-side rendering (https://www.mathjax.org)
 # MathJax config: https://docs.mathjax.org/en/latest/options/index.html
 [params.math.mathjax]
-cdn = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+cdn = "https://fastly.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
 
 [params.math.mathjax.packages]
 # "[+]" = ['configmacros']
@@ -545,7 +545,7 @@ cdn = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
 load = [ "ui/safe" ]
 
 [params.math.mathjax.loader.paths]
-# custom = "https://cdn.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build/"
+# custom = "https://fastly.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build/"
 
 # more loader config e.g source, dependencies, provides etc.
 

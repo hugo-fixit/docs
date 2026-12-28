@@ -70,7 +70,7 @@ code_font_family = "Fira Mono, Menlo, Consolas, monospace"
 If you want to customize a font that does not have a public CDN, you can manually or [online split][online-split] it and publish it to NPM. Take the [MMT][MMT] typeface as an example:
 
 ```scss {name="assets/scss/custom.scss"}
-@import url('https://cdn.jsdelivr.net/npm/mmt-webfont/dist/result.css');
+@import url('https://fastly.jsdelivr.net/npm/mmt-webfont/dist/result.css');
 ```
 
 ```toml

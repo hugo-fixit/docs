@@ -384,7 +384,7 @@ load = [
 ]
 
 [math.mathjax.loader.paths]
-custom = "https://cdn.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build/"
+custom = "https://fastly.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build"
 
 [math.mathjax.options]
 enable_menu = true

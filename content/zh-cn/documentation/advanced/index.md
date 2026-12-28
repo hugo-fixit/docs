@@ -70,7 +70,7 @@ code_font_family = "Fira Mono, Menlo, Consolas, monospace"
 如果你想自定义的字体没有公共 CDN，你可以手动分包或 [在线分包][online-split] 发布到 NPM。以 [沐目体][MMT] 为例：
 
 ```scss {name="assets/scss/custom.scss"}
-@import url('https://cdn.jsdelivr.net/npm/mmt-webfont/dist/result.css');
+@import url('https://fastly.jsdelivr.net/npm/mmt-webfont/dist/result.css');
 ```
 
 ```toml
