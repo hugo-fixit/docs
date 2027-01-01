@@ -36,7 +36,7 @@
     "update": "hugo mod get -u && hugo mod tidy"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^9.1.0",
+    "@antfu/eslint-config": "^10.0.0",
     "@hugo-fixit/encrypt": "^0.3.0",
     "atomic-algolia": "^0.3.19",
     "autocorrect-node": "^2.14.0",
