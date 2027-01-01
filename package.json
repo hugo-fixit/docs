@@ -37,15 +37,15 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^9.1.0",
-    "@hugo-fixit/encrypt": "^0.3.0",
+    "@hugo-fixit/encrypt": "^0.3.1",
     "atomic-algolia": "^0.3.19",
     "autocorrect-node": "^2.14.0",
     "cross-env": "^10.1.0",
-    "eslint": "^10.7.0",
-    "lint-staged": "^17.0.8",
-    "markdownlint-cli2": "^0.23.1",
+    "eslint": "^10.17.0",
+    "lint-staged": "^17.7.1",
+    "markdownlint-cli2": "^0.25.0",
     "markdownlint-rule-search-replace": "^1.2.0",
-    "simple-git-hooks": "^2.13.1"
+    "simple-git-hooks": "^2.14.0"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged"
